@@ -1,0 +1,45 @@
+name: Update Combined Playlist
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # GitHub-এর সর্বনিম্ন সীমা ৫ মিনিট
+  workflow_dispatch:         # হাতে চালানোর জন্য
+  push:
+    paths:
+      - "scripts/combine.py"
+      - ".github/workflows/update-playlist.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-playlist
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build combined playlist
+        run: python scripts/combine.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add combined_playlist.m3u
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Auto update combined playlist"
+            git push
+          fi
