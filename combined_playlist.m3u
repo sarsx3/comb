@@ -1,45 +1,35 @@
 #EXTM3U
-# content-hash: 99489d1c23c06dcc
-#EXTINF:-1 tvg-id="" tvg-name="Total Channels: 489" tvg-logo="" group-title="ℹ️ Playlist Info",Total Channels: 489
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="ott: 72" tvg-logo="" group-title="ℹ️ Playlist Info",ott: 72
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="toffee: 76" tvg-logo="" group-title="ℹ️ Playlist Info",toffee: 76
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="ayna: 229" tvg-logo="" group-title="ℹ️ Playlist Info",ayna: 229
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="jagobd: 112" tvg-logo="" group-title="ℹ️ Playlist Info",jagobd: 112
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Bangla: 112" tvg-logo="" group-title="ℹ️ Playlist Info",Bangla: 112
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Indian Bangla: 15" tvg-logo="" group-title="ℹ️ Playlist Info",Indian Bangla: 15
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Indian: 39" tvg-logo="" group-title="ℹ️ Playlist Info",Indian: 39
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Sports: 46" tvg-logo="" group-title="ℹ️ Playlist Info",Sports: 46
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="News: 75" tvg-logo="" group-title="ℹ️ Playlist Info",News: 75
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Movies: 33" tvg-logo="" group-title="ℹ️ Playlist Info",Movies: 33
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Kids: 18" tvg-logo="" group-title="ℹ️ Playlist Info",Kids: 18
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Music: 17" tvg-logo="" group-title="ℹ️ Playlist Info",Music: 17
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Entertainment: 4" tvg-logo="" group-title="ℹ️ Playlist Info",Entertainment: 4
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Islamic: 27" tvg-logo="" group-title="ℹ️ Playlist Info",Islamic: 27
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Documentary: 30" tvg-logo="" group-title="ℹ️ Playlist Info",Documentary: 30
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="International: 48" tvg-logo="" group-title="ℹ️ Playlist Info",International: 48
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Others: 25" tvg-logo="" group-title="ℹ️ Playlist Info",Others: 25
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Last Update: 2026-12-03 04:03 PM BDT" tvg-logo="" group-title="ℹ️ Playlist Info",Last Update: 2026-12-03 04:03 PM BDT
-https://example.com/info
-#EXTINF:-1 tvg-id="" tvg-name="Updates: Every 1 minute" tvg-logo="" group-title="ℹ️ Playlist Info",Updates: Every 1 minute
-https://example.com/info
+# ========================================================
+#   COMBINED PLAYLIST - INFO
+# ========================================================
+#   Last Update    : 2026-12-03 04:06 PM BDT
+#   Auto Update    : Every 1 minute
+#   Total Channels : 489
+#
+#   SOURCES
+# --------------------------------------------------------
+#   ott    :   72
+#   toffee :   76
+#   ayna   :  229
+#   jagobd :  112
+#
+#   CATEGORIES
+# --------------------------------------------------------
+#   Bangla        :  112
+#   Indian Bangla :   15
+#   Indian        :   39
+#   Sports        :   46
+#   News          :   75
+#   Movies        :   33
+#   Kids          :   18
+#   Music         :   17
+#   Entertainment :    4
+#   Islamic       :   27
+#   Documentary   :   30
+#   International :   48
+#   Others        :   25
+# ========================================================
+# content-hash: 2bbe962bfe8d9b8f
 #EXTINF:-1 tvg-id="019de785-3984-7c6c-b734-30d6bb22b3b8" tvg-name="Ananda TV" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-02/images_fb867854a7203c153946b83ab4e972e6_playmist_ananda_tv_400x400.jpg" group-title="Bangla",Ananda TV (ayna)
 https://tvsen6.aynaott.com/LeUAm4F1iixYns3s3Non/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ananda TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2018/04/Anandatvupdate-150x150.jpg?x89217" group-title="Bangla",Ananda TV (jagobd)
