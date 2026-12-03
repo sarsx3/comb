@@ -30,12 +30,12 @@ OUTPUT_FILE = "combined_playlist.m3u"
 INFO_GROUP = "ℹ️ Playlist Info"
 INFO_URL = "https://example.com/info"        # ডামি লিংক (প্লে হবে না)
 SHOW_CATEGORY_COUNTS = True                  # ক্যাটাগরি অনুযায়ী সংখ্যা দেখাবে
-UPDATE_INTERVAL_TEXT = "Every 5 minutes"
+UPDATE_INTERVAL_TEXT = "Every 1 minute"
 TZ = timezone(timedelta(hours=6), "BDT")     # বাংলাদেশ সময়
 
-# True  = প্রতি রানে সময় আপডেট হবে (প্রতি ৫ মিনিটে একটা commit হবে)
-# False = শুধু চ্যানেল বদলালে ফাইল ও সময় আপডেট হবে (commit কম হবে)
-ALWAYS_UPDATE_TIME = True
+# True  = প্রতি রানে সময় আপডেট হবে (প্রতি রানেই একটা commit হবে -> রেপো ফুলে যায়!)
+# False = শুধু চ্যানেল বদলালে ফাইল ও সময় আপডেট হবে (commit কম হবে) <- রেকমেন্ডেড
+ALWAYS_UPDATE_TIME = False
 
 CATEGORY_ORDER = [
     "Bangla", "Indian Bangla", "Indian", "Sports", "News", "Movies",
@@ -120,4 +120,150 @@ def parse_extinf(line):
     m = re.match(r"\s*(-?\d+(?:\.\d+)?)", head)
     duration = m.group(1) if m else "-1"
     attrs = dict(ATTR_RE.findall(head))
-    return duration,
+    return duration, attrs, name
+
+
+def parse_playlist(text):
+    """M3U টেক্সট থেকে চ্যানেলের তালিকা বের করে।"""
+    entries, pending, extras = [], None, []
+    for raw in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        line = raw.strip().lstrip("\ufeff")
+        if not line:
+            continue
+        if line.startswith("#EXTINF:"):
+            pending, extras = parse_extinf(line), []
+        elif line.startswith("#"):
+            if pending is not None and not line.startswith("#EXTM3U"):
+                extras.append(line)  # #EXTVLCOPT, #KODIPROP ইত্যাদি
+        elif pending is not None:
+            dur, attrs, name = pending
+            entries.append({"dur": dur, "attrs": attrs, "name": name,
+                            "extras": extras, "url": line})
+            pending, extras = None, []
+    return entries
+
+
+def categorize(name, orig_group):
+    for text in (name.lower(), (orig_group or "").lower()):
+        text = " " + text + " "
+        for cat, rx in COMPILED:
+            if rx.search(text):
+                return cat
+    return "Others"
+
+
+def load_previous():
+    """আগের আউটপুট থেকে সোর্স-ভিত্তিক চ্যানেল (সোর্স ফেইল করলে কাজে লাগে)।"""
+    try:
+        with open(OUTPUT_FILE, encoding="utf-8") as f:
+            old = parse_playlist(f.read())
+    except FileNotFoundError:
+        return {}
+    by_src = {}
+    for e in old:
+        if e["attrs"].get("group-title") == INFO_GROUP:
+            continue
+        m = re.search(r"\(([\w\-]+)\)\s*$", e["name"])
+        if m:
+            by_src.setdefault(m.group(1), []).append(e)
+    return by_src
+
+
+def render_entry(e):
+    attrs = {k: v for k, v in e["attrs"].items() if k != "group-title"}
+    attrs["group-title"] = e["cat"]
+    attr_txt = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+    lines = [f'#EXTINF:{e["dur"]} {attr_txt},{e["name"]}']
+    lines += e["extras"]
+    lines.append(e["url"])
+    return "\n".join(lines)
+
+
+def info_entry(title):
+    return (f'#EXTINF:-1 tvg-id="" tvg-name="{title}" tvg-logo="" '
+            f'group-title="{INFO_GROUP}",{title}\n{INFO_URL}')
+
+
+def main():
+    previous = load_previous()
+    seen_urls, entries = set(), []
+    stats = {}  # src -> (count, status)
+
+    for tag, url in SOURCES:
+        try:
+            text = fetch(url)
+            parsed = parse_playlist(text)
+            if not parsed:
+                raise RuntimeError("no channels found in source")
+            added = 0
+            for e in parsed:
+                if e["url"] in seen_urls:
+                    continue
+                seen_urls.add(e["url"])
+                e["cat"] = categorize(e["name"], e["attrs"].get("group-title"))
+                e["name"] = f"{e['name']} ({tag})"
+                e["src"] = tag
+                entries.append(e)
+                added += 1
+            stats[tag] = (added, "ok")
+            print(f"[ok]   {tag}: {added} channels")
+        except Exception as exc:  # noqa: BLE001
+            old = previous.get(tag, [])
+            kept = 0
+            for e in old:
+                if e["url"] in seen_urls:
+                    continue
+                seen_urls.add(e["url"])
+                e["cat"] = e["attrs"].get("group-title", "Others")
+                e["src"] = tag
+                entries.append(e)
+                kept += 1
+            stats[tag] = (kept, "FAILED - old kept")
+            print(f"[FAIL] {tag}: {exc} (kept {kept} old channels)", file=sys.stderr)
+
+    if not any(st == "ok" for _, st in stats.values()):
+        print("All sources failed - leaving the playlist untouched.", file=sys.stderr)
+        sys.exit(1)
+
+    def sort_key(e):
+        cat_i = CATEGORY_ORDER.index(e["cat"]) if e["cat"] in CATEGORY_ORDER else len(CATEGORY_ORDER)
+        name = e["name"].lower()
+        return (cat_i, name) if SORT_BY_CATEGORY_FIRST else (name, cat_i)
+
+    entries.sort(key=sort_key)
+    body = "\n".join(render_entry(e) for e in entries)
+    new_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+
+    # চ্যানেল না বদলালে ফাইল ছোঁয়া হবে না -> অযথা commit হবে না
+    if not ALWAYS_UPDATE_TIME:
+        try:
+            with open(OUTPUT_FILE, encoding="utf-8") as f:
+                m = HASH_RE.search(f.read())
+            if m and m.group(1) == new_hash:
+                print("No channel changes - file left as is.")
+                return
+        except FileNotFoundError:
+            pass
+
+    now = datetime.now(TZ).strftime("%Y-%m-%d %I:%M %p %Z")
+    info = [info_entry(f"Total Channels: {len(entries)}")]
+    for tag, _ in SOURCES:
+        count, status = stats[tag]
+        label = f"{tag}: {count}" + ("" if status == "ok" else f" ({status})")
+        info.append(info_entry(label))
+    if SHOW_CATEGORY_COUNTS:
+        cnt = Counter(e["cat"] for e in entries)
+        for cat in CATEGORY_ORDER + sorted(set(cnt) - set(CATEGORY_ORDER)):
+            if cnt.get(cat):
+                info.append(info_entry(f"{cat}: {cnt[cat]}"))
+    info.append(info_entry(f"Last Update: {now}"))
+    info.append(info_entry(f"Updates: {UPDATE_INTERVAL_TEXT}"))
+
+    out = "#EXTM3U\n" + f"# content-hash: {new_hash}\n" + "\n".join(info) + "\n" + body + "\n"
+    with open(OUTPUT_FILE, "w", encoding="utf-8", newline="\n") as f:
+        f.write(out)
+    print(f"Written {OUTPUT_FILE}: {len(entries)} channels @ {now}")
+
+
+if __name__ == "__main__":
+    main()
