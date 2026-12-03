@@ -2,10 +2,10 @@ name: Update Combined Playlist
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # GitHub-এর সর্বনিম্ন সীমা ৫ মিনিট
-  workflow_dispatch:         # হাতে চালানোর জন্য
+    - cron: "*/5 * * * *"   # ব্যাকআপ: cron-job.org বন্ধ থাকলেও ৫ মিনিটে একবার চলবে
+  workflow_dispatch:         # হাতে / cron-job.org (workflow_dispatch API) থেকে চালানোর জন্য
   repository_dispatch:
-    types: [update-playlist]
+    types: [update-playlist] # cron-job.org এর body-তে event_type হুবহু এটাই দিতে হবে
   push:
     paths:
       - "scripts/combine.py"
@@ -14,9 +14,11 @@ on:
 permissions:
   contents: write
 
+# cancel-in-progress: false  -> চলমান রান বাতিল হবে না, নতুন রান লাইনে অপেক্ষা করবে।
+# (আগে true ছিল, ১ মিনিটের ট্রিগারে চলমান রান বারবার cancel হয়ে commit/push হতো না)
 concurrency:
   group: update-playlist
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -43,5 +45,9 @@ jobs:
             echo "No changes."
           else
             git commit -m "Auto update combined playlist"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+              echo "Push failed (attempt $i), retrying..."
+              sleep 3
+            done
           fi
