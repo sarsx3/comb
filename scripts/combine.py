@@ -27,8 +27,8 @@ SOURCES = [
 OUTPUT_FILE = "combined_playlist.m3u"
 
 # ---- Info section settings
-INFO_GROUP = "ℹ️ Playlist Info"
-INFO_URL = "https://example.com/info"        # ডামি লিংক (প্লে হবে না)
+INFO_GROUP = "ℹ️ Playlist Info"              # শুধু পুরোনো info চ্যানেল বাদ দেওয়ার জন্য
+HEADER_VERSION = "v2"                        # হেডারের ডিজাইন বদলালে এটা বদলান, তাহলে ফাইল নতুন করে লেখা হবে
 SHOW_CATEGORY_COUNTS = True                  # ক্যাটাগরি অনুযায়ী সংখ্যা দেখাবে
 UPDATE_INTERVAL_TEXT = "Every 1 minute"
 TZ = timezone(timedelta(hours=6), "BDT")     # বাংলাদেশ সময়
@@ -179,9 +179,34 @@ def render_entry(e):
     return "\n".join(lines)
 
 
-def info_entry(title):
-    return (f'#EXTINF:-1 tvg-id="" tvg-name="{title}" tvg-logo="" '
-            f'group-title="{INFO_GROUP}",{title}\n{INFO_URL}')
+def build_header(entries, stats, now, new_hash):
+    """ফাইলের শুরুতে # কমেন্ট আকারে সুন্দর তথ্য-ব্লক (প্লেয়ার এটা ইগনোর করে)।"""
+    line = "=" * 56
+    sub = "-" * 56
+    rows = [
+        line,
+        "  COMBINED PLAYLIST - INFO",
+        line,
+        f"  Last Update    : {now}",
+        f"  Auto Update    : {UPDATE_INTERVAL_TEXT}",
+        f"  Total Channels : {len(entries)}",
+        "",
+        "  SOURCES",
+        sub,
+    ]
+    width = max(len(t) for t, _ in SOURCES)
+    for tag, _ in SOURCES:
+        count, status = stats[tag]
+        note = "" if status == "ok" else "   <-- FAILED, old channels kept"
+        rows.append(f"  {tag.ljust(width)} : {str(count).rjust(4)}{note}")
+    if SHOW_CATEGORY_COUNTS:
+        cnt = Counter(e["cat"] for e in entries)
+        cats = [c for c in CATEGORY_ORDER + sorted(set(cnt) - set(CATEGORY_ORDER)) if cnt.get(c)]
+        w = max(len(c) for c in cats)
+        rows += ["", "  CATEGORIES", sub]
+        rows += [f"  {c.ljust(w)} : {str(cnt[c]).rjust(4)}" for c in cats]
+    rows.append(line)
+    return "\n".join("# " + r if r else "#" for r in rows) + f"\n# content-hash: {new_hash}\n"
 
 
 def main():
@@ -232,7 +257,7 @@ def main():
 
     entries.sort(key=sort_key)
     body = "\n".join(render_entry(e) for e in entries)
-    new_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+    new_hash = hashlib.sha256((HEADER_VERSION + body).encode("utf-8")).hexdigest()[:16]
 
     # চ্যানেল না বদলালে ফাইল ছোঁয়া হবে না -> অযথা commit হবে না
     if not ALWAYS_UPDATE_TIME:
@@ -246,20 +271,7 @@ def main():
             pass
 
     now = datetime.now(TZ).strftime("%Y-%m-%d %I:%M %p %Z")
-    info = [info_entry(f"Total Channels: {len(entries)}")]
-    for tag, _ in SOURCES:
-        count, status = stats[tag]
-        label = f"{tag}: {count}" + ("" if status == "ok" else f" ({status})")
-        info.append(info_entry(label))
-    if SHOW_CATEGORY_COUNTS:
-        cnt = Counter(e["cat"] for e in entries)
-        for cat in CATEGORY_ORDER + sorted(set(cnt) - set(CATEGORY_ORDER)):
-            if cnt.get(cat):
-                info.append(info_entry(f"{cat}: {cnt[cat]}"))
-    info.append(info_entry(f"Last Update: {now}"))
-    info.append(info_entry(f"Updates: {UPDATE_INTERVAL_TEXT}"))
-
-    out = "#EXTM3U\n" + f"# content-hash: {new_hash}\n" + "\n".join(info) + "\n" + body + "\n"
+    out = "#EXTM3U\n" + build_header(entries, stats, now, new_hash) + body + "\n"
     with open(OUTPUT_FILE, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     print(f"Written {OUTPUT_FILE}: {len(entries)} channels @ {now}")
