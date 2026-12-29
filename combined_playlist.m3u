@@ -2,16 +2,16 @@
 # ========================================================
 #   COMBINED PLAYLIST - INFO
 # ========================================================
-#   Last Update    : 2026-12-30 03:39 AM BDT
+#   Last Update    : 2026-12-30 03:45 AM BDT
 #   Auto Update    : Every 1 minute
-#   Total Channels : 491
+#   Total Channels : 490
 #
 #   SOURCES
 # --------------------------------------------------------
 #   ott    :   72
 #   toffee :   76
 #   ayna   :  232
-#   jagobd :  111
+#   jagobd :  110
 #
 #   CATEGORIES
 # --------------------------------------------------------
@@ -22,14 +22,14 @@
 #   News          :   75
 #   Movies        :   33
 #   Kids          :   18
-#   Music         :   17
+#   Music         :   16
 #   Entertainment :    4
 #   Islamic       :   26
 #   Documentary   :   31
 #   International :   49
 #   Others        :   25
 # ========================================================
-# content-hash: 7f5be7935c24116c
+# content-hash: f59cb2527ae3f116
 #EXTINF:-1 tvg-id="019de785-3984-7c6c-b734-30d6bb22b3b8" tvg-name="Ananda TV" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-02/images_fb867854a7203c153946b83ab4e972e6_playmist_ananda_tv_400x400.jpg" group-title="Bangla",Ananda TV (ayna)
 https://tvsen6.aynaott.com/LeUAsthsyhAsdfdBf/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ananda TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2018/04/Anandatvupdate-155x158.webp" group-title="Bangla",Ananda TV (jagobd)
@@ -710,8 +710,6 @@ https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8
 https://cdn.mycloudstream.io/hls/live/broadcast/nro19k2h/index.m3u8
 #EXTINF:-1 tvg-id="019de785-3a4f-778c-990c-ff69731d6ec0" tvg-name="9XM" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-16/images_665747d089b71dd7f26eb503b51abfed_playmist_9xm_400x400.jpg" group-title="Music",9XM (ayna)
 https://tvsen3.aynaott.com/qCrLpS9v/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="ATN Music" tvg-logo="https://www.jagobd.com/wp-content/uploads/2015/12/atnmusic-155x158.webp" group-title="Music",ATN Music (jagobd)
-https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnmusic.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="019de785-3a53-740f-b92b-aeebb36ebcff" tvg-name="B4u Music" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-16/images_609415ab80bb07335a70905f89257bb0_playmist_b4u_music_400x400.jpg" group-title="Music",B4u Music (ayna)
 https://tvsen3.aynaott.com/8m7Vmh3K/index.m3u8
 #EXTINF:-1 tvg-id="b4u_music" tvg-name="B4u Music" tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/11/09/images_412382642cb04f0ba233cfedca6163c1_goplay_b4u_music.png" group-title="Music",B4u Music (ott)
