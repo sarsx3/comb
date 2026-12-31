@@ -2,7 +2,7 @@
 # ========================================================
 #   COMBINED PLAYLIST - INFO
 # ========================================================
-#   Last Update    : 2027-01-01 01:35 AM BDT
+#   Last Update    : 2027-01-01 01:36 AM BDT
 #   Auto Update    : Every 1 minute
 #   Total Channels : 492
 #
@@ -29,7 +29,7 @@
 #   International :   49
 #   Others        :   25
 # ========================================================
-# content-hash: d1441f7dd0727177
+# content-hash: 31b6ec06c40987a5
 #EXTINF:-1 tvg-id="" tvg-name="Amar Bangla 24" tvg-logo="https://www.jagobd.com/wp-content/uploads/2026/12/amar-bangla-24-170x170.webp" group-title="Bangla",Amar Bangla 24 (jagobd)
 https://app24.jagobd.com.bd/live/amarbangla/index.m3u8
 #EXTINF:-1 tvg-id="019de785-3984-7c6c-b734-30d6bb22b3b8" tvg-name="Ananda TV" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-02/images_fb867854a7203c153946b83ab4e972e6_playmist_ananda_tv_400x400.jpg" group-title="Bangla",Ananda TV (ayna)
@@ -439,7 +439,7 @@ https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/ee
 #EXTINF:-1 tvg-id="01a11291-2c1a-72fb-bf2d-bf03de6e974d" tvg-name="Sportv" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-10-06/images_6b43965cf8ff9e05973fde793d1ba4d2_playmist_sportv_logo_png_seeklogo_424355.png" group-title="Sports",Sportv (ayna)
 https://tvsen7.aynaott.com/shagor-backup/index.m3u8
 #EXTINF:-1 tvg-id="019de785-3962-77a1-8f50-c541bb5a02c7" tvg-name="T Sports HD" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-13/images_8b38d691dfaf072e6c964dea814a44ba_playmist_t_sports_hd400x400.jpg" group-title="Sports",T Sports HD (ayna)
-https://tvsen5.aynaott.com/TndtrtGfsdhGFSB/index.m3u8
+https://tvsen5.aynaott.com/TndtrtGfsRGB546hf/index.m3u8
 #EXTINF:-1 tvg-id="019efa45-eb97-7633-b4b2-682cef878a7e" tvg-name="Talk Sport" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-06-24/e190f393ddda707426d58a0f295bd7cd.jpg" group-title="Sports",Talk Sport (ayna)
 https://tvsen6.aynaott.com/talkSPORTAdsdgsdfg/index.m3u8
 #EXTINF:-1 tvg-id="ten_cricket_hd" tvg-name="Ten Cricket HD" tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/11/12/mnemonics_02acdeae59c623909174fee5049a47ae_goplay_ten_ckt_logo.png" group-title="Sports",Ten Cricket HD (ott)
