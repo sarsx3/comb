@@ -2,7 +2,7 @@
 # ========================================================
 #   COMBINED PLAYLIST - INFO
 # ========================================================
-#   Last Update    : 2027-01-02 11:36 PM BDT
+#   Last Update    : 2027-01-02 11:58 PM BDT
 #   Auto Update    : Every 1 minute
 #   Total Channels : 492
 #
@@ -29,7 +29,7 @@
 #   International :   49
 #   Others        :   25
 # ========================================================
-# content-hash: 6df6511dfa43ef07
+# content-hash: 046d8f88eed7355a
 #EXTINF:-1 tvg-id="" tvg-name="Amar Bangla 24" tvg-logo="https://www.jagobd.com/wp-content/uploads/2026/12/amar-bangla-24-170x170.webp" group-title="Bangla",Amar Bangla 24 (jagobd)
 https://app24.jagobd.com.bd/live/amarbangla/index.m3u8
 #EXTINF:-1 tvg-id="019de785-3984-7c6c-b734-30d6bb22b3b8" tvg-name="Ananda TV" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-07-02/images_fb867854a7203c153946b83ab4e972e6_playmist_ananda_tv_400x400.jpg" group-title="Bangla",Ananda TV (ayna)
@@ -589,7 +589,7 @@ https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.st
 #EXTINF:-1 tvg-id="" tvg-name="Somoy News" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/somoynews-155x158.webp" group-title="News",Somoy News (jagobd)
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/somoyt000011226615544544.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="019de785-393f-770a-ab0d-525a2d2a00dc" tvg-name="Somoy TV" tvg-logo="https://web.aynaott.com/storage/019dd92f-107c-7056-9e79-e5233f6e51d9/uploads/images/2026-04-06/images_9ba1cf96ea84cab5ce889111a44e7981_playmist_somoy_news_tv400x400.jpg" group-title="News",Somoy TV (ayna)
-https://tvsen6.aynaott.com/4XcyfrbtnRGhBNG/index.m3u8
+https://tvsen6.aynaott.com/4XcyfrbtnRGhSERGTVb/index.m3u8
 #EXTINF:-1 tvg-logo="https://assets-prod.services.toffeelive.com/Xi_Ga5oBNnOkwJLWkhKP/posters/ef2899d5-1ae0-4fee-aee5-45f9b0b3ba80.png" group-title="News",Somoy TV (toffee)
 https://prod-linear-media.toffeelive.com/cdn/live/somoy_tv/playlist.m3u8?edge-cache-token=Expires=1798914634~Starts=1798911034~URLPrefix=aHR0cHM6Ly9wcm9kLWxpbmVhci1tZWRpYS50b2ZmZWVsaXZlLmNvbQ~Data=eyJzdWJzY3JpYmVyX2lkIjoiMmYyNmEyZmYtODRkYS00NzRiLWJiN2EtMjFlY2VhZTIyNDBmIn0~Signature=YZm9f2xtTBsTIDTRUAzwU8qsQqQyfob5w8RB82xcTTW0u-FPyw8EuTcM1J20nit7CFlQOPVgdrkfhR4GQrsVAg
 #EXTINF:-1 tvg-logo="https://assets-prod.services.toffeelive.com/MC6C-JQBv9knK3AHUzUT/posters/a8c32fd3-2ba7-437c-85ac-de2f1b2fa6ca.webp" group-title="News",Sony BBC Earth HD (toffee)
